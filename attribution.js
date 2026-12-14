@@ -16,7 +16,7 @@ export function sourceFrom(search) {
 export function storeLinks({ source, medium }) {
   return {
     play: `https://play.google.com/store/apps/details?id=com.wooil.weather&referrer=${encodeURIComponent(`utm_source=${source}&utm_medium=${medium}`)}`,
-    appStore: `https://apps.apple.com/app/id6840640886?ct=${source}&mt=8`,
+    appStore: `https://apps.apple.com/app/id6840640886?pt=129419990&ct=${source}&mt=8`,
   };
 }
 
