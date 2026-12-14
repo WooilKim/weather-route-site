@@ -20,9 +20,14 @@ export function storeLinks({ source, medium }) {
   };
 }
 
-/** Rewrites the page's store links (`data-store="android" | "ios"`). */
+/**
+ * Rewrites the page's store links (`data-store="android" | "ios"`) when the visit came with its own utm_source; otherwise the
+ * links keep the page's static source (index: weatherroute_site, use-case pages: site_<page>).
+ */
 export function applyAttribution(doc, search) {
-  const links = storeLinks(sourceFrom(search));
+  const from = sourceFrom(search);
+  if (!new URLSearchParams(search || '').get('utm_source') || from.source === DEFAULT_SOURCE) return;
+  const links = storeLinks(from);
   for (const a of doc.querySelectorAll('a[data-store]')) {
     const s = a.getAttribute('data-store');
     if (s === 'android') a.setAttribute('href', links.play);

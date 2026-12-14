@@ -10,3 +10,18 @@ table { width: 100%; border-collapse: collapse; background:#fff; border-radius: 
 th, td { text-align: left; vertical-align: top; padding: .6rem .75rem; border-bottom: 1px solid #E3E7EC; }
 th { background: #EEF1F4; }
 a { color: #2763AE; }
+/* SEO brief: use-case pages */
+.brand { margin: 0 0 1rem; font-weight: 700; }
+.brand a { text-decoration: none; color: var(--ink); }
+.lead { font-size: 1.1rem; color: var(--ink); }
+.stores { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0; }
+.store { flex: 1 1 14rem; text-align: center; padding: .85rem 1rem; border-radius: 12px; background: #2763AE; color: #fff; font-weight: 700; text-decoration: none; }
+.store:focus-visible, .uses a:focus-visible { outline: 3px solid #17212C; outline-offset: 2px; }
+.checks { padding-left: 1.2rem; }
+.checks li::marker { content: "✓  "; color: #2763AE; }
+.steps li { margin: .25rem 0; }
+h3 { font-size: 1.05rem; margin: 1.25rem 0 .25rem; }
+.uses { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; }
+.uses a { display: inline-block; padding: .45rem .8rem; border-radius: 999px; background: #fff; border: 1px solid #D5DCE4; text-decoration: none; }
+.uses a[aria-current="page"] { background: var(--sky); border-color: var(--sky); color: var(--ink); }
+footer { margin-top: 3rem; font-size: .9rem; }

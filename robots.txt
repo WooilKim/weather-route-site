@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wooilkim.github.io/weather-route-site/sitemap.xml
