@@ -35,4 +35,41 @@ export function applyAttribution(doc, search) {
   }
 }
 
-if (typeof document !== 'undefined' && typeof location !== 'undefined') applyAttribution(document, location.search);
+// Share landing (12/19): a visitor who came from a friend's share card or invite reads that first, and the button for their own
+// phone comes first. Fixed strings only; nothing from the URL is written into the page.
+const INVITE_LINES = {
+  share_card: '친구가 날씨루트로 본 날씨를 보냈어요. 내 장소의 날씨도 이렇게 받아 보세요.',
+  app_invite: '친구가 날씨루트를 추천했어요. 오늘 챙길 것을 아침에 먼저 알려 줘요.',
+};
+
+/** The line for a visit that came from a friend (share card or invite), or null. */
+export function inviteLine(search) {
+  const { source } = sourceFrom(search);
+  return Object.hasOwn(INVITE_LINES, source) ? INVITE_LINES[source] : null;
+}
+
+/** 'android' | 'ios' from a user agent (iPadOS desktop mode reads as a Mac and gets no order), else null. */
+export function platformOf(ua) {
+  if (!ua) return null;
+  if (/Android/i.test(ua)) return 'android';
+  if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+  return null;
+}
+
+/** Shows the invite line (`[data-invite]`) and moves the visitor's store link first in `[data-stores]`. */
+export function applyLanding(doc, search, ua) {
+  const line = inviteLine(search);
+  const el = doc.querySelector('[data-invite]');
+  if (line && el) { el.textContent = line; el.hidden = false; }
+  const mine = platformOf(ua);
+  const box = doc.querySelector('[data-stores]');
+  if (!mine || !box) return;
+  const links = [...box.querySelectorAll('a[data-store]')];
+  const first = links.find((a) => a.getAttribute('data-store') === mine);
+  if (first && links[0] !== first) box.insertBefore(first, links[0]);
+}
+
+if (typeof document !== 'undefined' && typeof location !== 'undefined') {
+  applyAttribution(document, location.search);
+  applyLanding(document, location.search, typeof navigator !== 'undefined' ? navigator.userAgent : '');
+}

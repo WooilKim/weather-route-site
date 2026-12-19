@@ -25,3 +25,5 @@ h3 { font-size: 1.05rem; margin: 1.25rem 0 .25rem; }
 .uses a { display: inline-block; padding: .45rem .8rem; border-radius: 999px; background: #fff; border: 1px solid #D5DCE4; text-decoration: none; }
 .uses a[aria-current="page"] { background: var(--sky); border-color: var(--sky); color: var(--ink); }
 footer { margin-top: 3rem; font-size: .9rem; }
+/* Share landing: a friend sent this */
+.invite { margin: 0 0 1rem; padding: .75rem 1rem; border-radius: 12px; background: var(--sky); font-weight: 700; line-height: 1.5; }
